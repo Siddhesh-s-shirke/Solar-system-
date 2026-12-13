@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Deep Space — Advanced Astrophysics Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Screen Loader -->
+    <div id="loading">
+      <div class="ring"></div>
+      <p>Solving Keplerian Vectors...</p>
+    </div>
+
+    <!-- Canvas Layer -->
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- NASA Style Dashboard -->
+    <div id="dashboard">
+      <div class="brand">
+        <h1>Cosmos Engine v2.0</h1>
+        <div class="brand-controls">
+          <span class="live">PBR Simulation</span>
+          <button id="toggleDash" class="icon-btn" aria-label="Minimize UI">▾</button>
+        </div>
+      </div>
+
+      <div id="dashboardBody">
+        <p class="sub">Advanced 64-bit precision physics visualization matrix mapping deep cosmic elements.</p>
+
+        <div class="section-label">Dynamical Relativity Time-Scale <span class="resetlink" id="resetBtn">System Reset</span></div>
+        <div class="time-box">
+          <div class="time-row">
+            <button id="playBtn" title="Toggle Simulation Warp">❚❚</button>
+            <div class="time-info">
+              <div id="dateDisplay">—</div>
+              <div id="speedDisplay">1.00x Epoch Speed</div>
+            </div>
+          </div>
+          <input type="range" id="speedSlider" min="0" max="100" value="0" aria-label="Warp Engine Factor">
+        </div>
+
+        <div class="section-label">Vector Graphics Overlays</div>
+        <div class="toggle-grid">
+          <div class="tbtn" id="tglOrbits">Orbits<small>True Conics</small></div>
+          <div class="tbtn" id="tglLabels">HUD Labels<small>Stellar Ident</small></div>
+          <div class="tbtn on" id="tglMoons">Satellites<small>Sub-Orbits</small></div>
+          <div class="tbtn on" id="tglTrue">Linear AU Scale<small>True Distance</small></div>
+        </div>
+
+        <div class="section-label">System Telemetry Output</div>
+        <div class="tele-wrap">
+          <div class="tele-table">
+            <div class="tele-head">
+              <span>Stellar Entity</span>
+              <span>Radius Vector</span>
+              <span>Orb.Vel</span>
+              <span>Rot.Spd</span>
+              <span>Mean Temp</span>
+              <span>Local Days</span>
+            </div>
+            <div id="bodyList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Inspector Panel -->
+    <div id="infoPanel">
+      <div class="ihead">
+        <div>
+          <h2 id="infoName">—</h2>
+          <div id="infoType">—</div>
+        </div>
+        <button id="closeInfo" class="icon-btn">✕</button>
+      </div>
+      <div class="stat-grid" id="infoStats"></div>
+    </div>
+
+    <!-- HTML Labels Layer -->
+    <div id="labelLayer"></div>
+  </div>
+
+  <!-- External Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- Application Core -->
+  <script src="app.js"></script>
+</body>
+</html>
